@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ page.description | default: site.description | escape }}">
+    <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+    <style>
+      :root { color-scheme: light; }
+      body { margin: 0; color: #24292f; background: #f6f8fa; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; line-height: 1.65; }
+      .site-header { padding: 1rem 1.5rem; background: #fff; border-bottom: 1px solid #d0d7de; }
+      .site-header a { color: #24292f; font-weight: 600; text-decoration: none; }
+      .site-shell { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 2rem; max-width: 1240px; margin: 2rem auto; padding: 0 1.5rem; align-items: start; }
+      .content { min-width: 0; padding: 2rem; background: #fff; border: 1px solid #d0d7de; border-radius: 8px; }
+      .content h1, .content h2, .content h3 { line-height: 1.3; }
+      .content table { display: block; width: 100%; overflow-x: auto; }
+      .sidebar { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; }
+      .side-card { margin-bottom: 1rem; padding: 1.25rem; background: #fff; border: 1px solid #d0d7de; border-radius: 8px; }
+      .side-card h2 { margin: 0 0 .75rem; font-size: 1rem; }
+      .side-nav { margin: 0; padding: 0; list-style: none; }
+      .side-nav li + li { margin-top: .35rem; }
+      .side-nav a { display: block; padding: .35rem .5rem; color: #0969da; text-decoration: none; border-radius: 6px; }
+      .side-nav a:hover, .side-nav a:focus { background: #f6f8fa; text-decoration: underline; }
+      .service-card { color: #fff; background: linear-gradient(145deg, #1f6feb, #0969da); border: 0; }
+      .service-card h2, .service-card p { color: #fff; }
+      .service-card a { display: inline-block; padding: .5rem .75rem; color: #0969da; font-weight: 600; background: #fff; border-radius: 6px; text-decoration: none; }
+      .service-card a:hover, .service-card a:focus { background: #f6f8fa; text-decoration: underline; }
+      .site-footer { max-width: 1240px; margin: 0 auto; padding: 0 1.5rem 2rem; color: #57606a; font-size: .9rem; }
+      @media (max-width: 800px) {
+        .site-shell { grid-template-columns: 1fr; gap: 1rem; margin-top: 1rem; }
+        .sidebar { position: static; order: -1; max-height: none; }
+        .side-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .25rem .75rem; }
+        .side-nav li + li { margin-top: 0; }
+        .content { padding: 1.25rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+    </header>
+    <div class="site-shell">
+      <main class="content" id="main-content">
+        {{ content }}
+      </main>
+      <aside class="sidebar" aria-label="侧边栏">
+        <nav class="side-card" aria-label="文档导航">
+          <h2>文档导航</h2>
+          <ul class="side-nav">
+            <li><a href="{{ '/' | relative_url }}">指南首页</a></li>
+            <li><a href="{{ '/docs/01-registration/' | relative_url }}">01 · 注册与环境隔离</a></li>
+            <li><a href="{{ '/docs/02-security-passkey/' | relative_url }}">02 · 安全与 Passkey</a></li>
+            <li><a href="{{ '/docs/03-region-settings/' | relative_url }}">03 · 地区归属与设置</a></li>
+            <li><a href="{{ '/docs/04-recovery-appeal/' | relative_url }}">04 · 恢复与申诉</a></li>
+            <li><a href="{{ '/docs/05-gemini-subscription/' | relative_url }}">05 · Gemini / Google One</a></li>
+            <li><a href="{{ '/docs/06-workspace-tips/' | relative_url }}">06 · Gmail / Workspace</a></li>
+          </ul>
+        </nav>
+        <section class="side-card service-card" aria-labelledby="service-title">
+          <h2 id="service-title">Abostack 官方直充引导</h2>
+          <p>查看服务说明、适用范围与自助入口。请勿向任何人提供 Google 密码或验证码。</p>
+          <p><a href="https://ai.abostack.com">前往官方自助站</a></p>
+          <p><a href="https://www.abostack.com">访问 Abostack 官网</a></p>
+          <p><a href="mailto:abo@abostack.com">联系官方支持</a></p>
+        </section>
+      </aside>
+    </div>
+    <footer class="site-footer">
+      <p>非 Google 官方网站。内容仅供参考，请以 Google 官方帮助中心和产品内提示为准。</p>
+    </footer>
+  </body>
+</html>

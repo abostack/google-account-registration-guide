@@ -1,0 +1,16 @@
+title: Google 账号注册与使用指南
+description: Google 账号注册、安全、恢复与订阅实用手册
+theme: jekyll-theme-primer
+markdown: kramdown
+permalink: pretty
+plugins:
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: true
+include:
+  - docs
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
